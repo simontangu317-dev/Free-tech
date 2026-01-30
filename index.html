@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Free Tech Hack | Cybersecurity • Coding • AI</title>
+
+  <meta name="description" content="Free Tech Hack – premium tech education in cybersecurity, ethical hacking, coding (Python, JS), AI tools & digital income paths – delivered via WhatsApp."/>
+  <meta name="keywords" content="cybersecurity, ethical hacking, coding tutorials, AI tools, Python, JavaScript, tech education Africa, WhatsApp tech community"/>
+
+  <!-- Open Graph / SEO -->
+  <meta property="og:title" content="Free Tech Hack – Cyber • Code • AI"/>
+  <meta property="og:description" content="Learn cybersecurity, coding, AI and digital skills through WhatsApp. Join the fastest growing tech community in Africa and beyond."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://yourdomain.com"/>
+  <meta property="og:image" content="https://yourdomain.com/og-image.jpg"/>
+
+  <!-- Google tag (gtag.js) – replace G-XXXXXXXXXX -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #020617;
+      --bg-soft: #0f172a;
+      --card: rgba(30,41,59,0.35);
+      --border: rgba(255,255,255,0.07);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #0aff9d;
+      --accent-2: #38bdf8;
+      --accent-glow: rgba(10,255,157,0.22);
+      --blur: blur(16px);
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-soft: #e2e8f0;
+      --card: rgba(255,255,255,0.65);
+      --border: rgba(0,0,0,0.07);
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent-glow: rgba(10,255,157,0.12);
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      min-height: 100vh;
+    }
+
+    header {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      position: relative;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 3rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(3.8rem, 10vw, 6.2rem);
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.02;
+      margin-bottom: 1.8rem;
+      letter-spacing: -0.03em;
+    }
+
+    .lead {
+      max-width: 860px;
+      font-size: 1.32rem;
+      color: var(--muted);
+      margin: 0 auto 3rem;
+      font-weight: 400;
+    }
+
+    .cta {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #000;
+      font-weight: 700;
+      padding: 1.25rem 3.2rem;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 20px 60px var(--accent-glow);
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      font-size: 1.15rem;
+      letter-spacing: 0.02em;
+    }
+
+    .cta:hover, .cta:focus {
+      transform: translateY(-6px) scale(1.05);
+      box-shadow: 0 35px 80px var(--accent-glow);
+    }
+
+    /* ─── Navigation ─── */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(2,6,23,0.65);
+      backdrop-filter: var(--blur);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.4s;
+    }
+
+    nav.scrolled {
+      background: rgba(2,6,23,0.95);
+      box-shadow: 0 6px 25px rgba(0,0,0,0.35);
+    }
+
+    .nav-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 1.4rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.8rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .theme-toggle, .menu-btn {
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .menu-btn { display: none; }
+
+    /* ─── Sections ─── */
+    section {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10rem 2rem 8rem;
+    }
+
+    h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 3.2rem;
+      text-align: center;
+      margin-bottom: 5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 2rem;
+      padding: 2.8rem;
+      backdrop-filter: var(--blur);
+      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 0;
+      transform: translateY(40px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+    }
+
+    .card.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card:hover {
+      transform: translateY(-14px);
+      box-shadow: 0 30px 70px rgba(0,0,0,0.35);
+    }
+
+    /* Stats – cleaner premium look */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 3rem;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 3.8rem;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    /* Back to top */
+    #back-to-top {
+      position: fixed;
+      bottom: 40px;
+      right: 40px;
+      background: var(--accent);
+      color: #000;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.4s;
+      box-shadow: 0 12px 35px var(--accent-glow);
+      z-index: 999;
+    }
+
+    #back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* WhatsApp FAB – premium glow */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 110px;
+      right: 40px;
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: white;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.4);
+      z-index: 999;
+      text-decoration: none;
+      transition: all 0.35s;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.18) translateY(-6px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(2,6,23,0.98);
+        padding: 2.5rem;
+        text-align: center;
+      }
+
+      .nav-links.active { display: flex; }
+
+      .menu-btn { display: block; font-size: 2rem; }
+
+      section { padding: 7rem 1.2rem 5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── Navigation ─── -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <svg width="44" height="44" viewBox="0 0 100 100" fill="none">
+          <rect width="100" height="100" rx="24" fill="url(#g)"/>
+          <path d="M30 55 L50 30 L70 55" stroke="#000" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="50" cy="68" r="7" fill="#000"/>
+          <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0aff9d"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs>
+        </svg>
+        Free Tech Hack
+      </div>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#pillars">Pillars</a></li>
+        <li><a href="#why">Why Us</a></li>
+        <li><a href="#growth">Growth</a></li>
+      </ul>
+
+      <div style="display:flex; gap:1.8rem; align-items:center;">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
+        <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <header>
+    <h1>Cyber • Code • AI</h1>
+
+    <p class="lead">
+      Elite, bite-sized tech education in ethical hacking, modern development, AI automation — delivered straight to your WhatsApp. No fluff. Real skills. Fast progress.
+    </p>
+
+    <a href="https://whatsapp.com/channel/0029VbBwEcSG3R3bOrqyDY2M" target="_blank" class="cta" id="mainCTA">
+      Join the Channel →
+    </a>
+  </header>
+
+  <section id="pillars">
+    <h2>Core Learning Pillars</h2>
+    <div class="grid">
+      <div class="card"><h3>Cybersecurity & Ethical Hacking</h3><p>Defensive strategies, penetration testing, privacy hardening, threat hunting.</p></div>
+      <div class="card"><h3>Modern Software Development</h3><p>HTML/CSS/JS mastery • Python automation • full-stack projects.</p></div>
+      <div class="card"><h3>AI & Workflow Automation</h3><p>Advanced prompting, AI tooling, no-code + code automation pipelines.</p></div>
+      <div class="card"><h3>Digital Income & Careers</h3><p>Freelance blueprints, remote tech roles, skill monetization paths.</p></div>
+    </div>
+  </section>
+
+  <section id="why">
+    <h2>Why Free Tech Hack Stands Apart</h2>
+    <div class="stats-grid">
+      <div class="card">
+        <div class="stat-number">18,000+</div>
+        <p class="stat-label">Active Community Members</p>
+      </div>
+      <div class="card">
+        <div class="stat-number">240+</div>
+        <p class="stat-label">High-Quality Lessons Delivered</p>
+      </div>
+      <div class="card">
+        <div class="stat-number">47</div>
+        <p class="stat-label">Countries Represented</p>
+      </div>
+      <div class="card">
+        <div class="stat-number">92%</div>
+        <p class="stat-label">Member Satisfaction</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="growth">
+    <h2>Path to Mastery & Monetization</h2>
+    <div class="grid">
+      <div class="card"><h3>Premium Deep-Dives</h3><p>Certification-level modules and advanced labs</p></div>
+      <div class="card"><h3>Exclusive Tools & Sponsors</h3><p>Curated premium dev/security tools</p></div>
+      <div class="card"><h3>VIP Inner Circle</h3><p>Private mentorship, networking & priority support</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Free Tech Hack – Premium Independent Tech Education</p>
+  </footer>
+
+  <a href="https://wa.me/237678663492" target="_blank" class="whatsapp-float">WhatsApp</a>
+  <button id="back-to-top">↑</button>
+
+  <script>
+    // ─── Theme Toggle ───
+    const themeToggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+
+    function setTheme(theme) {
+      html.setAttribute('data-theme', theme);
+      localStorage.setItem('theme', theme);
+      themeToggle.textContent = theme === 'dark' ? '🌙' : '☀️';
+    }
+
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    setTheme(savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const current = html.getAttribute('data-theme');
+      setTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    // ─── Mobile Menu ───
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    // ─── Sticky Navbar + Back to Top ───
+    const navbar = document.getElementById('navbar');
+    const backToTop = document.getElementById('back-to-top');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 180) {
+        navbar.classList.add('scrolled');
+        backToTop.classList.add('show');
+      } else {
+        navbar.classList.remove('scrolled');
+        backToTop.classList.remove('show');
+      }
+    });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // ─── Card Animation Observer ───
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('show');
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.card').forEach(card => observer.observe(card));
+
+    // ─── CTA click tracking example ───
+    document.getElementById('mainCTA')?.addEventListener('click', () => {
+      gtag('event', 'click', {
+        'event_category': 'CTA',
+        'event_label': 'Join Channel Header'
+      });
+    });
+  </script>
+</body>
+</html>
